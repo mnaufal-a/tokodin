@@ -14,7 +14,7 @@ export interface ChatLog {
 export async function getChatHistory(): Promise<ChatLog[]> {
 
     if (IS_DEMO_BUILD) {
-        return seedChatHistory;
+        return [];
     }
 
     const response = await fetch(`${API_BASE_URL}/webhook/get-chat-history`, {

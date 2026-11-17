@@ -1,6 +1,6 @@
 import type { Order } from "../api/ordersApi";
 import  AsyncStorage  from "@react-native-async-storage/async-storage";
-import { seedOrders } from "./seedData";
+
 
 const ORDERS_KEY = 'demo_orders';
 
@@ -18,7 +18,7 @@ export async function getOrders(): Promise<Order[]> {
         const teks = await AsyncStorage.getItem(ORDERS_KEY)
 
         if (teks === null) {
-            return seedOrders
+            return []
         }
 
         return JSON.parse(teks)
