@@ -219,7 +219,7 @@ function DashboardScreen({ navigation }: Props) {
             initialSpacing={10}
             endSpacing={10}
             roundedTop
-            yAxisLabelWidth={60}
+            yAxisLabelWidth={65}
             yAxisTextStyle={{ color: colors.textDark}}
             xAxisLabelTextStyle={{ color: colors.textDark }}
           />
