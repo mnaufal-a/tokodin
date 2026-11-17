@@ -136,6 +136,11 @@ function ChatHistoryScreen({ navigation }: { navigation: NavigationProp<any> }) 
                         <Text style={styles.dateText}>{formatRelativeTime(item.Timestamp)}</Text>
                     </View>
                 )}
+                ListEmptyComponent={
+                    <View style={styles.emptyBox}>
+                        <Text style={styles.emptyTitle}>Belum ada riwayat chat AI</Text>
+                    </View>
+                }
             />
         </View>
     )
@@ -239,6 +244,13 @@ const styles = StyleSheet.create({
     },
     filterChipTextActive: {
         color: colors.surface
+    },
+    emptyBox: {
+        alignItems: 'center',
+    },
+    emptyTitle: {
+        fontWeight: '500',
+        fontSize: 20,
     },
 });
 

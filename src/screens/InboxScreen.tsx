@@ -177,6 +177,14 @@ function InboxScreen({ navigation }: { navigation: NavigationProp<any> }) {
               </View>
             )
           }}
+
+        ListEmptyComponent={
+            <View style={styles.emptyBox}>
+              <Text style={styles.emptyTitle}>Belum ada Pesanan</Text>
+              
+            </View>
+        }
+          
       />
 
     </View>
@@ -325,6 +333,14 @@ const styles = StyleSheet.create({
     color: colors.surface,
     fontWeight: 'bold',
   },
+  emptyBox: {
+    alignItems: 'center',
+  },
+  emptyTitle: {
+    fontWeight: '500',
+    fontSize: 20,
+  },
+  
 });
 
 export default InboxScreen;
