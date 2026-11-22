@@ -1,5 +1,5 @@
 import { IS_DEMO_BUILD } from "../config";
-import { getOrders as getOrdersFromStorage, saveOrders } from "../data/demoOrdersStorage";
+import { getOrders as getOrdersFromStorage, getOrdersTampil, saveOrders } from "../data/demoOrdersStorage";
 import { API_BASE_URL, API_KEY } from "../config/secret";
 
 export type OrderStatus = 'Baru' | 'Selesai';
@@ -19,7 +19,7 @@ export interface Order {
 export async function getOrders(): Promise<Order[]> {
 
     if (IS_DEMO_BUILD) {
-        return await getOrdersFromStorage();
+        return await getOrdersTampil();
     }
 
     const response = await fetch(`${API_BASE_URL}/webhook/get-orders`, {

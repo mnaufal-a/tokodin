@@ -1,5 +1,7 @@
 import type { Order } from "../api/ordersApi";
 import  AsyncStorage  from "@react-native-async-storage/async-storage";
+import { isSampleMode } from "./sampleMode";
+import { seedOrders } from "./seedData";
 
 
 const ORDERS_KEY = 'demo_orders';
@@ -26,4 +28,18 @@ export async function getOrders(): Promise<Order[]> {
         console.error('Gagal baca orders dari storage!', error)
         return []
     }
+}
+
+let salinanContoh : Order[] | null = null;
+
+export async function getOrdersTampil(): Promise<Order[]> {
+    if (await isSampleMode()) {
+        if (salinanContoh === null) {
+            salinanContoh = seedOrders.map(order => ({...order}))
+        }
+        return salinanContoh.map(order => ({...order}))
+    }
+
+    salinanContoh = null;
+    return await getOrders();
 }
