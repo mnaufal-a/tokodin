@@ -60,7 +60,7 @@ export const seedOrders: Order[] = [
         orderText: 'Nasi Uduk x 20, Lontong Sayur x 20, Gorengan Tahu x 10, Gorengan Tempe x 10',
         itemCount: 60,
         totalPrice: 400000,
-        status: "Selesai",
+        status: "Baru",
     },
     {
         id: 'demo-order-3',

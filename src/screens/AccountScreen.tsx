@@ -5,6 +5,8 @@ import { layout } from "../theme/layout"
 import { Mail, Sparkles, MessageCircle, Save, Heart } from "lucide-react-native/icons";
 import { CircleAlert } from "lucide-react-native";
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isSampleMode, setSampleMode } from "../data/sampleMode";
+import { resetSalinanContoh } from "../data/demoOrdersStorage";
 
 // Warna lavender untuk kotak ikon & pill. Nanti pindahkan ke colors.ts sebagai token.
 const LAVENDER = '#EAEDFF';
@@ -13,6 +15,7 @@ export default function AccountScreen() {
     const [namaWarung, setNamaWarung] = useState('');
     const [alamat, setAlamat] = useState('');
     const [noHp, setNoHp] = useState('');
+    const [modeContoh, setModeContoh] = useState<boolean>(false);
 
     function hubungiWa() {
         const nomor = '6281511004406';
@@ -51,6 +54,9 @@ Terima kasih.`
 
     useEffect(() => {
         const loadData = async () => {
+
+            setModeContoh(await isSampleMode())
+
             try {
                 const objek = await AsyncStorage.getItem('infoWarung')
 
@@ -71,6 +77,14 @@ Terima kasih.`
         
         loadData();
     }, [])
+
+    async function ubahModeContoh() {
+        const baru = !modeContoh;
+
+        await setSampleMode(baru);
+        resetSalinanContoh();
+        setModeContoh(baru)
+    }
 
     async function simpanInfo() {
         if (namaWarung.trim() === ''){
@@ -118,6 +132,21 @@ Terima kasih.`
                         Saat ini aplikasi masih mode demo. Klik tombol Ajukan Fitur agar kami menyempurnakan aplikasi sesuai kebutuhan Anda.
                     </Text>
                 </View>
+            </View>
+
+            <View style={styles.akunTitle}>
+                <Text style={styles.sectionTitle}>Coba dengan data contoh</Text>
+                <Text style={styles.sectionTag}>MODE DATA CONTOH</Text>
+            </View>
+
+            <View style={styles.card}>
+                <Text style={styles.featureDesc}>Anda bisa mencoba beberapa fitur kami, dengan beberapa data contoh yang kami berikan dengan mengklik tombol di bawah ini</Text>
+                <TouchableOpacity style={styles.featureButton} onPress={ubahModeContoh}>
+                    <Sparkles color={colors.primary} size={16} />
+                    <Text style={styles.featureButtonText}>
+                        {modeContoh ? 'Hapus data contoh' : 'Coba dengan data contoh'}
+                    </Text>
+                </TouchableOpacity>
             </View>
 
             <View style={styles.akunTitle}>
