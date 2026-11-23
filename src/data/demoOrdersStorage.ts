@@ -1,4 +1,4 @@
-import type { Order } from "../api/ordersApi";
+import type { Order, OrderStatus } from "../api/ordersApi";
 import  AsyncStorage  from "@react-native-async-storage/async-storage";
 import { isSampleMode } from "./sampleMode";
 import { seedOrders } from "./seedData";
@@ -42,4 +42,16 @@ export async function getOrdersTampil(): Promise<Order[]> {
 
     salinanContoh = null;
     return await getOrders();
+}
+
+export async function updateStatusContoh(orderId: string, newStatus: string): Promise<void> {
+   const target = salinanContoh?.find(order => order.id === orderId) 
+
+   if (target) {
+        target.status = newStatus as OrderStatus
+   }
+}
+
+export function resetSalinanContoh(): void {
+    salinanContoh = null;
 }
