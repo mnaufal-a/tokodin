@@ -1,5 +1,5 @@
 import { IS_DEMO_BUILD } from "../config";
-import { getOrders as getOrdersFromStorage, getOrdersTampil, saveOrders } from "../data/demoOrdersStorage";
+import { getOrdersTampil, saveOrders, updateStatusContoh } from "../data/demoOrdersStorage";
 import { API_BASE_URL, API_KEY } from "../config/secret";
 
 export type OrderStatus = 'Baru' | 'Selesai';
@@ -40,13 +40,9 @@ export async function getOrders(): Promise<Order[]> {
 export async function updateOrderStatus(orderId: string, newStatus: string) {
 
     if (IS_DEMO_BUILD) {
-        const list = await getOrdersFromStorage();
+        const list = await getOrdersTampil();
 
-        const newOrder = list.find(order => order.id === orderId)
-
-        if (newOrder) {
-            newOrder.status = newStatus as OrderStatus
-        }
+        await updateStatusContoh(orderId, newStatus)
 
         await saveOrders(list);
 
