@@ -9,7 +9,7 @@ import { useOverdue } from '../context/OverdueContext';
 import { formatRelativeTime } from '../utils/formatDate';
 import { filterByDatePreset,FilterPreset } from '../utils/dateFilter';
 import { CircleCheck } from 'lucide-react-native/icons';
-
+import BannerContoh from '../components/BannerContoh';
 
 const ONE_HOUR_MS = 60 *60 * 1000;
 
@@ -100,6 +100,7 @@ function InboxScreen({ navigation }: { navigation: NavigationProp<any> }) {
 
   return (
     <View style={styles.container}>
+      
       <View style={styles.titleRow}>
         <Text style={styles.screenTitle}>Daftar Pesanan</Text>
         {jumlahBaru > 0 && (
@@ -130,6 +131,8 @@ function InboxScreen({ navigation }: { navigation: NavigationProp<any> }) {
           </TouchableOpacity>
         ))}
       </View>
+
+        <BannerContoh/>
 
       <FlatList
         data= {filteredOrders}

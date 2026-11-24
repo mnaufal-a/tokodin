@@ -8,6 +8,7 @@ import { layout } from "../theme/layout";
 import { formatRelativeTime } from "../utils/formatDate";
 import { filterByDatePreset, FilterPreset } from "../utils/dateFilter";
 import { Search } from "lucide-react-native";
+import BannerContoh from "../components/BannerContoh";
 
 function ChatHistoryScreen({ navigation }: { navigation: NavigationProp<any> }) {
     const [chatLogs, setChatLogs] = useState<ChatLog[]>([]);
@@ -114,6 +115,8 @@ function ChatHistoryScreen({ navigation }: { navigation: NavigationProp<any> }) 
                     </TouchableOpacity>
                 ))}
             </View>
+
+            <BannerContoh/>
 
             <FlatList 
                 data={filteredLogs}

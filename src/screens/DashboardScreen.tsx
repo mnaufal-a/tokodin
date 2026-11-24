@@ -10,6 +10,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useFocusEffect } from '@react-navigation/native';
 import { TrendingUp, TrendingDown, ClipboardList, ShoppingBag, Plus, Minus, ArrowRight } from 'lucide-react-native/icons';
 import { formatDateShort } from '../utils/formatDate';
+import BannerContoh from '../components/BannerContoh';
 
 type DashboardStackParamList = {
   DashboardMain: undefined;
@@ -176,6 +177,8 @@ function DashboardScreen({ navigation }: Props) {
           </View>
         </TouchableOpacity>   
       </View>
+
+      <BannerContoh/>
 
       <View style={styles.orderStatsRow}>
 
