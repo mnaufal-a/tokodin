@@ -1,5 +1,5 @@
 import { IS_DEMO_BUILD } from "../config";
-import { getOrders as getOrdersFromStorage } from "../data/demoOrdersStorage";
+import { getOrdersTampil } from "../data/demoOrdersStorage";
 import { toJakartaDateKey } from "../utils/jakartaDate";
 import { API_BASE_URL, API_KEY } from "../config/secret";
 
@@ -20,7 +20,7 @@ export type WeeklyStatItem = {
 export async function getWeeklyStats(): Promise<WeeklyStatItem[]> {
 
     if (IS_DEMO_BUILD) {
-        const list = await getOrdersFromStorage();
+        const list = await getOrdersTampil();
 
         const kerangka : { dateKey: string; label: string; value: number; }[] = [];
 

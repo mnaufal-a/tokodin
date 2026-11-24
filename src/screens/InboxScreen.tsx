@@ -181,6 +181,7 @@ function InboxScreen({ navigation }: { navigation: NavigationProp<any> }) {
         ListEmptyComponent={
             <View style={styles.emptyBox}>
               <Text style={styles.emptyTitle}>Belum ada Pesanan</Text>
+              <Text style={styles.emptyDesc}>Silahkan cek tab akun untuk mengaktifkan fitur ini</Text>
               
             </View>
         }
@@ -340,7 +341,9 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     fontSize: 20,
   },
-  
+  emptyDesc : {
+    paddingTop: 5,
+  },
 });
 
 export default InboxScreen;

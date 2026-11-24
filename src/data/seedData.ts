@@ -44,7 +44,7 @@ export const seedKasTransaksi: RiwayatItem[] = [
 export const seedOrders: Order[] = [
     {
         id: 'demo-order-1',
-        createdAt: relativeJakartaTimestamp(3, 7, 0),
+        createdAt: relativeJakartaTimestamp(4, 7, 0),
         customerName: 'budi',
         phoneNumber: '6281234500007',
         orderText: 'Nasi Uduk x 10, Gorengan Tempe x 5, Gorengan Tahu x 5',
@@ -67,9 +67,9 @@ export const seedOrders: Order[] = [
         createdAt: relativeJakartaTimestamp(2, 7, 0),
         customerName: 'owo',
         phoneNumber: '6281234500002',
-        orderText: 'Nasi Uduk x 5',
-        itemCount: 5,
-        totalPrice: 40000,
+        orderText: 'Nasi Uduk x 10',
+        itemCount: 10,
+        totalPrice: 80000,
         status: "Baru",
     },
     {

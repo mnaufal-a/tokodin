@@ -1,13 +1,13 @@
 import { toJakartaDateKey } from "../utils/jakartaDate";
 import { IS_DEMO_BUILD } from "../config";
-import { getOrders as getOrdersFromStorage } from "../data/demoOrdersStorage";
+import { getOrdersTampil } from "../data/demoOrdersStorage";
 import { API_BASE_URL, API_KEY } from "../config/secret";
 
 
 export async function getDailyStats() {
 
     if (IS_DEMO_BUILD) {
-        const list = await getOrdersFromStorage()
+        const list = await getOrdersTampil()
         const today = toJakartaDateKey(new Date().toISOString())
 
         let totalItems = 0;

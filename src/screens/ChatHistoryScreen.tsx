@@ -139,6 +139,7 @@ function ChatHistoryScreen({ navigation }: { navigation: NavigationProp<any> }) 
                 ListEmptyComponent={
                     <View style={styles.emptyBox}>
                         <Text style={styles.emptyTitle}>Belum ada riwayat chat AI</Text>
+                        <Text style={styles.emptyDesc}>Silahkan cek tab akun untuk mengaktifkan fitur ini</Text>
                     </View>
                 }
             />
@@ -251,6 +252,9 @@ const styles = StyleSheet.create({
     emptyTitle: {
         fontWeight: '500',
         fontSize: 20,
+    },
+    emptyDesc :{
+        paddingTop: 5,
     },
 });
 
