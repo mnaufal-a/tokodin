@@ -135,7 +135,7 @@ Terima kasih.`
             </View>
 
             <View style={styles.akunTitle}>
-                <Text style={styles.sectionTitle}>Coba dengan data contoh</Text>
+                <Text style={styles.sectionTitle}>Coba data contoh</Text>
                 <Text style={styles.sectionTag}>MODE DATA CONTOH</Text>
             </View>
 

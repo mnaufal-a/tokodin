@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
         backgroundColor: colors.pink,
         paddingVertical: 8,
         alignItems: 'center',
+       marginBottom: 12,
     },
     text: {
         color: colors.primaryDark,
