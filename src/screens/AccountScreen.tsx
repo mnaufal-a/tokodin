@@ -254,7 +254,7 @@ Terima kasih.`
                         <Text style={styles.appName}>TokoDin</Text>
                     </View>
                     <View style={styles.pill}>
-                        <Text style={styles.pillText}>Versi 1.0.0</Text>
+                        <Text style={styles.pillText}>Versi 1.1.0</Text>
                     </View>
                 </View>
                 <Text style={styles.appDesc}>
