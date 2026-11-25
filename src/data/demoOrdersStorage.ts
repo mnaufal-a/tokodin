@@ -4,7 +4,7 @@ import { isSampleMode } from "./sampleMode";
 import { seedOrders } from "./seedData";
 
 
-const ORDERS_KEY = 'demo_orders';
+export const ORDERS_KEY = 'demo_orders';
 
 export async function saveOrders(list: Order[]): Promise<void> {
     try {

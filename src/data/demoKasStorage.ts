@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { RiwayatItem } from "../api/kasHistoryApi";
 
 
-const KAS_KEY = 'demo_kas_transaksi';
+export const KAS_KEY = 'demo_kas_transaksi';
 
 export async function saveKasTransaksi(list: RiwayatItem[]): Promise<void> {
     try {
