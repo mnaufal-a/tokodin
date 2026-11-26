@@ -3,6 +3,8 @@ import { OverdueProvider } from './src/context/OverdueContext';
 import { registerTranslation } from 'react-native-paper-dates';
 import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useState, useEffect } from 'react';
+import { jalankanMigrasi } from './src/data/migrasi';
 
 registerTranslation('id', {
   save: 'Simpan',
@@ -24,6 +26,20 @@ registerTranslation('id', {
 });
 
 function App() {
+
+  const [siap, setSiap] = useState(false);
+
+  useEffect(() => {
+    const mulai = async () => {
+      await jalankanMigrasi();
+      setSiap(true);
+    };
+    mulai(); 
+  }, []);
+
+  if (!siap) {
+    return null
+  }
   
   return (
     <SafeAreaProvider>
