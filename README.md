@@ -11,11 +11,15 @@ TokoDin berawal dari warung nasi uduk milik keluarga saya, yang tadinya mencatat
 ## Fitur
 
 **Versi Google Play (demo lokal)**
-- Dashboard statistik harian
 - Pencatatan kas masuk dan kas keluar
 - Laporan keuangan harian dan bulanan
-- Daftar pesanan dan riwayat chat (berisi data contoh)
-- Halaman Akun
+- Dashboard dengan saldo kas
+- Halaman Akun, termasuk tombol "Coba dengan data contoh"
+
+**Bisa dicoba dengan data contoh** (opsional, dinyalakan dan dimatikan di tab Akun)
+- Daftar pesanan, dengan penandaan "Selesai"
+- Riwayat chat
+- Statistik pesanan dan grafik pendapatan 7 hari di Dashboard
 
 **Hanya di versi asli (dengan backend n8n)**
 - Pencatatan pesanan otomatis dari WhatsApp dan Email
@@ -34,7 +38,7 @@ TokoDin berawal dari warung nasi uduk milik keluarga saya, yang tadinya mencatat
   <img src="screenshots/06-akun.png" width="200" alt="Akun">
 </p>
 
-*Screenshot dari versi demo.*
+*Screenshot dari versi demo, dengan data contoh dinyalakan.*
 
 ## Tech stack
 
@@ -50,16 +54,18 @@ TokoDin berawal dari warung nasi uduk milik keluarga saya, yang tadinya mencatat
 |---|---|---|
 | Data | Lokal di perangkat | Google Sheets via n8n |
 | Backend | Tidak ada | n8n di Railway |
-| Akun/login | Tidak ada | Tidak ada |
-| Pengguna | Publik | Dipakai untuk usaha keluarga |
+| Pengguna | Publik | Sempat dipakai untuk usaha keluarga |
+| Status saat ini | Tayang di Google Play | Backend n8n tidak aktif |
 
 Mode diatur lewat `IS_DEMO_BUILD` di `src/config.ts`.
 
 ## Status
 
-Versi 1.0 tersedia di [Google Play](https://play.google.com/store/apps/details?id=com.umkmcommandcenter) dan berjalan dalam mode demo lokal.
+Versi 1.1 tersedia di [Google Play](https://play.google.com/store/apps/details?id=com.umkmcommandcenter) dan berjalan dalam mode demo lokal. Instal baru dimulai dari data kosong, dan data contoh bisa dinyalakan atau dimatikan lewat tab Akun.
 
-Rencana ke depan: tampilan awal tanpa data contoh, dan sistem akun sebagai proyek terpisah.
+Versi asli (dengan backend n8n) sempat dipakai untuk usaha keluarga. Server n8n-nya saat ini tidak aktif, jadi fitur otomasi WhatsApp dan Email tidak berjalan.
+
+Rencana ke depan: sistem akun sebagai proyek terpisah.
 
 ## Cara menjalankan
 
