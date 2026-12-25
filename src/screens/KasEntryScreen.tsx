@@ -4,6 +4,7 @@ import { addKasEntry, KasEntryInput } from "../api/kasApi";
 import { colors } from "../theme/colors";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { layout } from "../theme/layout";
+import { trackEvent } from "../analytics";
 
 const KATEGORI_LIST = ['Modal', 'Belanja Bahan Baku', 'Operasional', 'Lain-lain'];
 
@@ -53,6 +54,17 @@ function KasEntryScreen({ navigation, route }: Props) {
             const result = await addKasEntry(entry);
 
             if (result.success) {
+                trackEvent("cash_entry_created", {
+                    entry_type: tipe,
+                    category: kategori,
+                    amount_bucket:
+                        jumlahNumber < 50000
+                            ? "di_bawah_50rb"
+                            : jumlahNumber <= 200000
+                                ? "50rb_sampai_200rb"
+                                : "di_atas_200rb",
+                })
+
                 Alert.alert('Berhasil', 'Transaksi kas sudah berhasil disimpan', [
                     { text: 'OK', onPress: () => navigation.goBack() },
                 ]);

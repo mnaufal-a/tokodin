@@ -5,6 +5,7 @@ import { PaperProvider } from 'react-native-paper';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useState, useEffect } from 'react';
 import { jalankanMigrasi } from './src/data/migrasi';
+import { initAnalytics } from './src/analytics';
 
 registerTranslation('id', {
   save: 'Simpan',
@@ -32,6 +33,7 @@ function App() {
   useEffect(() => {
     const mulai = async () => {
       await jalankanMigrasi();
+      await initAnalytics();
       setSiap(true);
     };
     mulai(); 
