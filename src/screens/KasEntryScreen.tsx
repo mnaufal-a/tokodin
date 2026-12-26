@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView } from "react-native";
 import { addKasEntry, KasEntryInput } from "../api/kasApi";
 import { colors } from "../theme/colors";
@@ -21,6 +21,10 @@ function KasEntryScreen({ navigation, route }: Props) {
     const [jumlah, setJumlah] = useState('');
     const [keterangan, setKeterangan] = useState('');
     const [submitting, setSubmitting] = useState(false);
+
+    useEffect(() => {
+        trackEvent("cash_entry_started", { entry_type: tipe })
+    }, [tipe]);
 
     function formatRupiah(angka: string): string {
         const angkaBersih = angka.replace(/\D/g, '');

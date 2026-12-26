@@ -7,6 +7,7 @@ import { KasHistoryResponse } from "../api/kasHistoryApi";
 import { formatDate } from "../utils/formatDate";
 import { colors } from "../theme/colors";
 import Calendar from "lucide-react-native/icons/calendar";
+import { trackEvent } from "../analytics";
 
 
 export default function LaporanScreen({ navigation }: { navigation: NavigationProp<any> }) {
@@ -59,6 +60,10 @@ export default function LaporanScreen({ navigation }: { navigation: NavigationPr
     useEffect(() => {
         fetchData();
     }, [fetchData])
+
+    useEffect(() => {
+        trackEvent("report_viewed", { period: mode })
+    }, [mode])
 
     useEffect(() => {
         const unsubscribe = navigation.addListener('tabPress' as never, () => {

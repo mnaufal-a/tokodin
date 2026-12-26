@@ -9,9 +9,15 @@ const mixpanel = new Mixpanel(
 
 export async function initAnalytics() {
     await mixpanel.init(false, {}, "https://api-eu.mixpanel.com");
+    mixpanel.track("app_opened")
 }
 
-export type AnalyticsEvent = "cash_entry_created" | "report_month_selected";
+export type AnalyticsEvent = 
+    | "app_opened" 
+    | "cash_entry_started" 
+    | "cash_entry_created" 
+    | "report_viewed" 
+    | "report_month_selected";
 
 export function trackEvent(
     event: AnalyticsEvent,
